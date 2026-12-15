@@ -1,0 +1,13 @@
+COMPILAR PELO CELULAR COM GITHUB ACTIONS
+
+1. No GitHub, crie um repositório novo (ex.: t-embed-wifi-repeater). Pode ser privado.
+2. No repositório, use Add file > Upload files. Envie o CONTEÚDO desta pasta (não envie a pasta externa como um único arquivo ZIP): platformio.ini, include/, src/ e .github/.
+3. Faça Commit changes.
+4. Abra a aba Actions. Se aparecer aviso para habilitar Actions, habilite.
+5. Abra “Build T-Embed WiFi Repeater” e aguarde o workflow terminar.
+6. Se ficar verde, abra a execução concluída, vá até Artifacts e baixe “T-Embed-WiFi-Repeater-firmware”. Extraia o ZIP baixado; dentro estará firmware.bin.
+
+IMPORTANTE:
+- Um build verde só comprova que compilou. Não comprova que NAPT/NAT está habilitado nem que o repetidor fornece internet.
+- O STATUS.txt original diz explicitamente que o projeto ainda não foi testado e que o binário precisa caber no slot Loznoc (<4,5 MiB).
+- Não instale no Slot 3 até confirmar tamanho, partição e teste real de navegação pelo AP.

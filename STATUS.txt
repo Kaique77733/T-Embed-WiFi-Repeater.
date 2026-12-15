@@ -1,0 +1,7 @@
+T-Embed WiFi Repeater v0.2 — STATUS
+
+Fonte preparada; nao compilada; nao testada no hardware.
+Nao instalar como se fosse firmware final.
+
+O requisito de NAT depende de lwIP compilado com NAPT/IPv4 forwarding.
+O binario precisa ser menor que 4.5 MiB para caber em um slot Loznoc.
