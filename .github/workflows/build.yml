@@ -1,0 +1,36 @@
+
+name: Build T-Embed WiFi Repeater
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install PlatformIO
+        run: pip install platformio
+
+      - name: Compile firmware
+        run: pio run -e t-embed-cc1101-plus
+
+      - name: Publish firmware artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: T-Embed-WiFi-Repeater-firmware
+          path: .pio/build/t-embed-cc1101-plus/firmware.bin
+          if-no-files-found: error
+          
